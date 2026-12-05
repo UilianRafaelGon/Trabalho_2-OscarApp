@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="roxo_primario">#4A148C</color>
+    <color name="roxo_escuro">#311B92</color>
+    <color name="dourado_oscar">#D4AF37</color>
+    <color name="dourado_claro">#FFF8E1</color>
+    <color name="fundo_tela">#F5F5F7</color>
+    <color name="texto_principal">#1C1B1F</color>
+    <color name="texto_secundario">#5A5A66</color>
+    <color name="branco">#FFFFFF</color>
+    <color name="vermelho_erro">#B00020</color>
+    <color name="verde_sucesso">#2E7D32</color>
+</resources>

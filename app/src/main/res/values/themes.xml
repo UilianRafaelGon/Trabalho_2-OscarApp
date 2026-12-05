@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.OscarApp" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/roxo_primario</item>
+        <item name="colorPrimaryVariant">@color/roxo_escuro</item>
+        <item name="colorOnPrimary">@color/branco</item>
+        <item name="colorSecondary">@color/dourado_oscar</item>
+        <item name="colorOnSecondary">@color/texto_principal</item>
+        <item name="android:statusBarColor">@color/roxo_escuro</item>
+        <item name="android:windowBackground">@color/fundo_tela</item>
+    </style>
+
+    <style name="ToolbarTheme" parent="ThemeOverlay.MaterialComponents.Dark.ActionBar" />
+</resources>
