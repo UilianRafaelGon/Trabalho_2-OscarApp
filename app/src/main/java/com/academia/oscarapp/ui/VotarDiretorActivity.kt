@@ -7,7 +7,6 @@ import android.widget.ProgressBar
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.academia.oscarapp.R
 import com.academia.oscarapp.model.Diretor
@@ -17,7 +16,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-class VotarDiretorActivity : AppCompatActivity() {
+class VotarDiretorActivity : BaseActivity() {
 
     private lateinit var radioGroup: RadioGroup
     private lateinit var progressBar: ProgressBar
@@ -26,8 +25,7 @@ class VotarDiretorActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_votar_diretor)
-        setSupportActionBar(findViewById(R.id.toolbar))
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        setupToolbarAndInsets(showBackButton = true)
 
         radioGroup = findViewById(R.id.radioGroupDiretores)
         progressBar = findViewById(R.id.progressBarDiretores)
@@ -107,7 +105,9 @@ class VotarDiretorActivity : AppCompatActivity() {
             }
             radioGroup.addView(rb)
 
-            if (SessaoUsuario.diretorId == diretor.id) {
+            val selecionadoPorId = SessaoUsuario.diretorId != null && SessaoUsuario.diretorId == diretor.id
+            val selecionadoPorNome = SessaoUsuario.diretorId == null && SessaoUsuario.diretorNome == diretor.nome
+            if (selecionadoPorId || selecionadoPorNome) {
                 rb.isChecked = true
             }
         }

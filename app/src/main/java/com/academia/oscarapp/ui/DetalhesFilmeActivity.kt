@@ -5,18 +5,16 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import com.academia.oscarapp.R
 import com.academia.oscarapp.session.SessaoUsuario
 import com.squareup.picasso.Picasso
 
-class DetalhesFilmeActivity : AppCompatActivity() {
+class DetalhesFilmeActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_detalhes_filme)
-        setSupportActionBar(findViewById(R.id.toolbar))
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        setupToolbarAndInsets(showBackButton = true)
 
         val ivPoster: ImageView = findViewById(R.id.ivDetalhesPoster)
         val tvNome: TextView = findViewById(R.id.tvDetalhesNome)

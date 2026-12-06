@@ -4,5 +4,5 @@ data class Filme(
     val id: String,
     val nome: String,
     val genero: String,
-    val foto: String
+    val foto: String? = null
 )

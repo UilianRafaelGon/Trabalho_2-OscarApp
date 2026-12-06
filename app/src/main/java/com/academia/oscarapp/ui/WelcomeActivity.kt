@@ -4,16 +4,15 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import com.academia.oscarapp.R
 import com.academia.oscarapp.session.SessaoUsuario
 
-class WelcomeActivity : AppCompatActivity() {
+class WelcomeActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_welcome)
-        setSupportActionBar(findViewById(R.id.toolbar))
+        setupToolbarAndInsets(showBackButton = false)
 
         val tvBoasVindas: TextView = findViewById(R.id.tvBoasVindas)
         val tvToken: TextView = findViewById(R.id.tvToken)

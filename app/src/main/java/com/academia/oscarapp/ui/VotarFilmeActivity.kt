@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.view.View
 import android.widget.ProgressBar
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -16,7 +15,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-class VotarFilmeActivity : AppCompatActivity() {
+class VotarFilmeActivity : BaseActivity() {
 
     private lateinit var recyclerFilmes: RecyclerView
     private lateinit var progressBar: ProgressBar
@@ -24,8 +23,7 @@ class VotarFilmeActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_votar_filme)
-        setSupportActionBar(findViewById(R.id.toolbar))
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        setupToolbarAndInsets(showBackButton = true)
 
         recyclerFilmes = findViewById(R.id.recyclerFilmes)
         progressBar = findViewById(R.id.progressBarFilmes)
@@ -50,7 +48,7 @@ class VotarFilmeActivity : AppCompatActivity() {
                         intent.putExtra("filme_id", filme.id)
                         intent.putExtra("filme_nome", filme.nome)
                         intent.putExtra("filme_genero", filme.genero)
-                        intent.putExtra("filme_foto", filme.foto)
+                        intent.putExtra("filme_foto", filme.foto ?: "")
                         startActivity(intent)
                     }
                 } else {

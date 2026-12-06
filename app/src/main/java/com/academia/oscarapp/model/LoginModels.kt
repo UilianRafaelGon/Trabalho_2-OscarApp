@@ -12,6 +12,8 @@ data class LoginResponse(
     val login: String? = null,
     val token: Int = -1,
     val jaVotou: Boolean = false,
+    val filmeId: String? = null,
     val filmeVotado: String? = null,
+    val diretorId: String? = null,
     val diretorVotado: String? = null
 )

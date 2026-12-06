@@ -32,9 +32,10 @@ class FilmeAdapter(
         holder.tvNome.text = filme.nome
         holder.tvGenero.text = filme.genero
 
-        if (filme.foto.isNotBlank()) {
+        val fotoUrl = filme.foto?.trim()
+        if (!fotoUrl.isNullOrEmpty()) {
             Picasso.get()
-                .load(filme.foto)
+                .load(fotoUrl)
                 .placeholder(R.drawable.ic_poster_placeholder)
                 .error(R.drawable.ic_poster_placeholder)
                 .into(holder.ivPoster)

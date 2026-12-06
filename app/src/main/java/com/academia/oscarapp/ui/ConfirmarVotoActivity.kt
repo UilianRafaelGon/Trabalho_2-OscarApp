@@ -7,7 +7,6 @@ import android.widget.EditText
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.academia.oscarapp.R
 import com.academia.oscarapp.model.VotoRequest
@@ -19,7 +18,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-class ConfirmarVotoActivity : AppCompatActivity() {
+class ConfirmarVotoActivity : BaseActivity() {
 
     private lateinit var tvResumoFilme: TextView
     private lateinit var tvResumoDiretor: TextView
@@ -31,8 +30,7 @@ class ConfirmarVotoActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_confirmar_voto)
-        setSupportActionBar(findViewById(R.id.toolbar))
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        setupToolbarAndInsets(showBackButton = true)
 
         tvResumoFilme = findViewById(R.id.tvResumoFilme)
         tvResumoDiretor = findViewById(R.id.tvResumoDiretor)
@@ -88,8 +86,8 @@ class ConfirmarVotoActivity : AppCompatActivity() {
         }
 
         val tokenInformado = tokenTexto.toIntOrNull()
-        if (tokenInformado == null) {
-            etToken.error = "Token inválido"
+        if (tokenInformado == null || tokenInformado !in 0..100) {
+            etToken.error = "Token deve ser um número entre 0 e 100"
             etToken.requestFocus()
             return
         }

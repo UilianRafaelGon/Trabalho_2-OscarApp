@@ -10,7 +10,6 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.academia.oscarapp.R
 import com.academia.oscarapp.model.LoginRequest
@@ -23,7 +22,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-class LoginActivity : AppCompatActivity() {
+class LoginActivity : BaseActivity() {
 
     private lateinit var etLogin: EditText
     private lateinit var etSenha: EditText
@@ -34,8 +33,7 @@ class LoginActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
-        setSupportActionBar(findViewById(R.id.toolbar))
-        supportActionBar?.title = getString(R.string.app_name)
+        setupToolbarAndInsets(showBackButton = false, title = getString(R.string.app_name))
 
         etLogin = findViewById(R.id.etLogin)
         etSenha = findViewById(R.id.etSenha)
@@ -72,9 +70,11 @@ class LoginActivity : AppCompatActivity() {
             .setView(container)
             .setPositiveButton("Salvar") { _, _ ->
                 val url = etUrl.text.toString().trim()
-                if (url.isNotEmpty()) {
+                if (url.startsWith("http://") || url.startsWith("https://")) {
                     BackendConfig.setBaseUrl(url)
                     Toast.makeText(this, "Servidor configurado: ${BackendConfig.getBaseUrl()}", Toast.LENGTH_LONG).show()
+                } else {
+                    Toast.makeText(this, "URL inválida. Use http:// ou https://", Toast.LENGTH_LONG).show()
                 }
             }
             .setNegativeButton("Cancelar", null)
@@ -114,7 +114,9 @@ class LoginActivity : AppCompatActivity() {
                     SessaoUsuario.token = body.token
                     SessaoUsuario.jaVotou = body.jaVotou
                     if (body.jaVotou) {
+                        SessaoUsuario.filmeId = body.filmeId
                         SessaoUsuario.filmeNome = body.filmeVotado
+                        SessaoUsuario.diretorId = body.diretorId
                         SessaoUsuario.diretorNome = body.diretorVotado
                     }
 

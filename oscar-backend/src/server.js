@@ -61,7 +61,7 @@ app.post('/login', async (req, res) => {
     await run('UPDATE usuarios SET token = ? WHERE id = ?', [token, usuario.id]);
 
     const voto = await get(
-      'SELECT filme_nome, diretor_nome FROM votos WHERE usuario_id = ?',
+      'SELECT filme_id, filme_nome, diretor_id, diretor_nome FROM votos WHERE usuario_id = ?',
       [usuario.id]
     );
 
@@ -71,7 +71,9 @@ app.post('/login', async (req, res) => {
       login: usuario.login,
       token,
       jaVotou: Boolean(voto),
+      filmeId: voto ? voto.filme_id : null,
       filmeVotado: voto ? voto.filme_nome : null,
+      diretorId: voto ? voto.diretor_id : null,
       diretorVotado: voto ? voto.diretor_nome : null
     });
   } catch (err) {
@@ -91,14 +93,16 @@ app.post('/votar', async (req, res) => {
   try {
     const { usuarioId, token, filmeId, filmeNome, diretorId, diretorNome } = req.body || {};
 
+    const tokenNumero = Number(token);
     if (
-      usuarioId === undefined || usuarioId === null ||
-      token === undefined || token === null ||
+      usuarioId === undefined || usuarioId === null || String(usuarioId).trim() === '' ||
+      token === undefined || token === null || String(token).trim() === '' ||
+      !Number.isInteger(tokenNumero) || tokenNumero < 0 || tokenNumero > 100 ||
       !filmeId || !filmeNome || !diretorId || !diretorNome
     ) {
       return res.status(400).json({
         sucesso: false,
-        mensagem: 'Todos os campos do voto e o token são obrigatórios.'
+        mensagem: 'Todos os campos do voto e um token válido (0 a 100) são obrigatórios.'
       });
     }
 
@@ -107,7 +111,7 @@ app.post('/votar', async (req, res) => {
       [Number(usuarioId)]
     );
 
-    if (!usuario || usuario.token === null || Number(usuario.token) !== Number(token)) {
+    if (!usuario || usuario.token === null || Number(usuario.token) !== tokenNumero) {
       return res.status(401).json({
         sucesso: false,
         mensagem: 'Token inválido para este usuário.'
